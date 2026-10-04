@@ -73,5 +73,18 @@ There is no key to "force" CDATA: the library decides on its own based on the co
 
 If you never want CDATA, pass `useCdata: false` to the `JsonToXmlConverter` constructor.
 
+## Large integers are preserved at full precision *(since 1.3.0)*
+
+JSON numbers beyond PHP's native `int64` range are decoded as strings (`JSON_BIGINT_AS_STRING`) instead of as floats, so they are written to XML exactly as given:
+
+```json
+{ "bigNumber": 12345678901234567890 }
+```
+```xml
+<bigNumber>12345678901234567890</bigNumber>
+```
+
+Before 1.3.0, a value like this was rounded to a float and rendered in scientific notation (e.g. `1.2345678901235E+19`), silently losing precision. If you work with IDs or other numbers that exceed 64 bits, make sure you're on 1.3.0 or later.
+
 ---
-⬅️ Previous page: [[Basic-Usage]] · ➡️ Next page: [[Round-Trip-and-Limitations]]
+⬅️ Previous page: [[CLI-Usage]] · ➡️ Next page: [[Round-Trip-and-Limitations]]

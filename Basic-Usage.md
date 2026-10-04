@@ -51,5 +51,34 @@ $json  = $converter->xmlToJsonString($xmlString);    // JSON string
 $converter->xmlFileToJsonFile('input.xml', 'output.json');
 ```
 
+## Attaching a stylesheet *(since 1.2.0)*
+
+`JsonToXmlConverter` can associate an XSLT or CSS stylesheet with the generated document via an `<?xml-stylesheet?>` processing instruction, placed before the root element:
+
+```php
+$converter = new JsonToXmlConverter('root');
+$converter->setStylesheet('style.xsl', 'text/xsl');
+
+$xml = $converter->jsonToXmlString('{"name": "Mario"}');
+```
+
+Output:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="style.xsl"?>
+<root>
+  <name>Mario</name>
+</root>
+```
+
+Remove the association with:
+
+```php
+$converter->clearStylesheet();
+```
+
+The same options are available from the command line — see [[CLI-Usage]].
+
 ---
-⬅️ Previous page: [[Home]] · ➡️ Next page: [[Conventions]]
+⬅️ Previous page: [[Home]] · ➡️ Next page: [[CLI-Usage]]

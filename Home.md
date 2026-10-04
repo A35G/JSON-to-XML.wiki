@@ -28,10 +28,11 @@ composer require a35g/json-to-xml
 
 1. **Home** (this page) — overview and installation
 2. [[Basic-Usage]] — first examples: JSON → XML and XML → JSON
-3. [[Conventions]] — attributes, mixed text, lists, automatic CDATA
-4. [[Round-Trip-and-Limitations]] — why XML → JSON is not a perfect inverse
-5. [[Security-and-Error-Handling]] — XXE protection, exceptions, tag sanitization
-6. [[Checklist-and-Further-Reading]] — quick recap and references
+3. [[CLI-Usage]] — using `bin/json-to-xml` from the shell
+4. [[Conventions]] — attributes, mixed text, lists, automatic CDATA
+5. [[Round-Trip-and-Limitations]] — why XML → JSON is not a perfect inverse
+6. [[Security-and-Error-Handling]] — XXE protection, exceptions, tag sanitization
+7. [[Checklist-and-Further-Reading]] — quick recap and references
 
 ---
 ➡️ Next page: [[Basic-Usage]]
